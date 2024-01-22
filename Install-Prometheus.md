@@ -51,23 +51,25 @@ To run Prometheus as a service, you can create a systemd service unit.
 Create a file **/etc/systemd/system/prometheus.service** with the following content:
 
 `[Unit]`
-`Description=Prometheus`
-`Wants=network-online.target`
+
 `After=network-online.target`
 
 `[Service]`
-`User=prometheus`
-`Group=prometheus`
+
 `Type=simple`
+
 `ExecStart=/opt/prometheus/prometheus --config.file=/opt/prometheus/prometheus.yml`
 
 `[Install]`
+
 `WantedBy=default.target`
-`Enable and start the service:`
 
 ***
 
+Enable and start the service:
+
 `sudo systemctl enable prometheus`
+
 `sudo systemctl start prometheus`
 
 Now, Prometheus will start automatically on boot.
