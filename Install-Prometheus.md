@@ -13,32 +13,31 @@ Copy the link to the latest version of Prometheus for your operating system.
 
 `tar xvfz prometheus-2.30.3.linux-amd64.tar.gz`
 
-
 ## Step 3: Move Files to Desired Location
 
 `sudo mv prometheus-2.30.3.linux-amd64 /opt/prometheus`
 
+## Step 4: Create a Prometheus User
 
-Step 4: Create a Prometheus User
 
-bash
-Copy code
-sudo useradd --no-create-home --shell /bin/false prometheus
-sudo chown -R prometheus:prometheus /opt/prometheus
-Step 5: Configure Prometheus
+`sudo useradd --no-create-home --shell /bin/false prometheus`
+`sudo chown -R prometheus:prometheus /opt/prometheus`
 
-Create a configuration file named prometheus.yml. This file defines the Prometheus configuration.
+## Step 5: Configure Prometheus
 
-yaml
-Copy code
+Create a configuration file named **prometheus.yml.** This file defines the Prometheus configuration.
+
+***
+
 # prometheus.yml
-global:
-  scrape_interval: 15s
+`global:`
+  `scrape_interval: 15s`
 
-scrape_configs:
-  - job_name: 'prometheus'
-    static_configs:
-      - targets: ['localhost:9090']
+`scrape_configs:`
+  `- job_name: 'prometheus'`
+    `static_configs:`
+      `- targets: ['localhost:9090']`
+
 Step 6: Start Prometheus
 
 bash
