@@ -27,9 +27,8 @@ Copy the link to the latest version of Prometheus for your operating system.
 
 Create a configuration file named **prometheus.yml.** This file defines the Prometheus configuration.
 
-***
+### **prometheus.yml**
 
-# prometheus.yml
 `global:`
   `scrape_interval: 15s`
 
@@ -38,44 +37,42 @@ Create a configuration file named **prometheus.yml.** This file defines the Prom
     `static_configs:`
       `- targets: ['localhost:9090']`
 
-Step 6: Start Prometheus
+## Step 6: Start Prometheus
 
-bash
-Copy code
-cd /opt/prometheus
-sudo -u prometheus ./prometheus --config.file=prometheus.yml
+`cd /opt/prometheus`
+`sudo -u prometheus ./prometheus --config.file=prometheus.yml`
+
 Prometheus will now be accessible at http://localhost:9090. You can access the web UI and start exploring metrics.
 
-Step 7: Set Up Prometheus as a Service (Optional)
+## Step 7: Set Up Prometheus as a Service 
 
 To run Prometheus as a service, you can create a systemd service unit.
 
-Create a file /etc/systemd/system/prometheus.service with the following content:
+Create a file **/etc/systemd/system/prometheus.service** with the following content:
 
-ini
-Copy code
-[Unit]
-Description=Prometheus
-Wants=network-online.target
-After=network-online.target
+`[Unit]`
+`Description=Prometheus`
+`Wants=network-online.target`
+`After=network-online.target`
 
-[Service]
-User=prometheus
-Group=prometheus
-Type=simple
-ExecStart=/opt/prometheus/prometheus --config.file=/opt/prometheus/prometheus.yml
+`[Service]`
+`User=prometheus`
+`Group=prometheus`
+`Type=simple`
+`ExecStart=/opt/prometheus/prometheus --config.file=/opt/prometheus/prometheus.yml`
 
-[Install]
-WantedBy=default.target
-Enable and start the service:
+`[Install]`
+`WantedBy=default.target`
+`Enable and start the service:`
 
-bash
-Copy code
-sudo systemctl enable prometheus
-sudo systemctl start prometheus
+***
+
+`sudo systemctl enable prometheus`
+`sudo systemctl start prometheus`
+
 Now, Prometheus will start automatically on boot.
 
-Remember to adjust paths and versions according to your specific setup. Always refer to the official Prometheus documentation for the latest information and best practices.
+_Remember to adjust paths and versions according to your specific setup. Always refer to the official Prometheus documentation for the latest information and best practices._
 
 
 
