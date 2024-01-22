@@ -3,21 +3,22 @@ Installing Prometheus on a Linux server involves a few steps. Prometheus is ofte
 ## Step 1: Download Prometheus
 
 Go to the Prometheus download page: _https://prometheus.io/download/_
+
 Copy the link to the latest version of Prometheus for your operating system.
 
-# Example for downloading Prometheus v2.30.3 for Linux
+### # Example for downloading Prometheus v2.30.3 for Linux
 `wget https://github.com/prometheus/prometheus/releases/download/v2.30.3/prometheus-2.30.3.linux-amd64.tar.gz`
 
 ## Step 2: Extract the Archive
 
-bash
-Copy code
-tar xvfz prometheus-2.30.3.linux-amd64.tar.gz
-Step 3: Move Files to Desired Location
+`tar xvfz prometheus-2.30.3.linux-amd64.tar.gz`
 
-bash
-Copy code
-sudo mv prometheus-2.30.3.linux-amd64 /opt/prometheus
+
+## Step 3: Move Files to Desired Location
+
+`sudo mv prometheus-2.30.3.linux-amd64 /opt/prometheus`
+
+
 Step 4: Create a Prometheus User
 
 bash
