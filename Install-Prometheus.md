@@ -21,7 +21,8 @@ Copy the link to the latest version of Prometheus for your operating system.
 
 
 `sudo useradd --no-create-home --shell /bin/false prometheus`
-`sudo chown -R prometheus:prometheus /opt/prometheus`
+`
+sudo chown -R prometheus:prometheus /opt/prometheus`
 
 ## Step 5: Configure Prometheus
 
