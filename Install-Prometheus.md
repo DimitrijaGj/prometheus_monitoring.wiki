@@ -66,7 +66,7 @@ WantedBy=default.target
 ***
 
 Enable and start the service:
-```bash
+```shell
 sudo systemctl enable prometheus
 sudo systemctl start prometheus
 ```
