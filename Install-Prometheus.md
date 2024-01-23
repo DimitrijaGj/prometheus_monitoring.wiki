@@ -30,9 +30,9 @@ Copy the link to the latest version of Prometheus for your operating system.
 Create a configuration file named **prometheus.yml.** This file defines the Prometheus configuration.
 
 ### **prometheus.yml**
-
+```yaml
 `global:`
-
+``````````
   `scrape_interval: 15s`
 
 `scrape_configs:`
