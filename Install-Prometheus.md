@@ -7,6 +7,7 @@ Go to the Prometheus download page: _https://prometheus.io/download/_
 Copy the link to the latest version of Prometheus for your operating system.
 
 ### #Example for downloading Prometheus v2.30.3 for Linux
+
 `wget https://github.com/prometheus/prometheus/releases/download/v2.30.3/prometheus-2.30.3.linux-amd64.tar.gz`
 
 ## Step 2: Extract the Archive
@@ -21,8 +22,8 @@ Copy the link to the latest version of Prometheus for your operating system.
 
 
 `sudo useradd --no-create-home --shell /bin/false prometheus`
-`
-sudo chown -R prometheus:prometheus /opt/prometheus`
+
+`sudo chown -R prometheus:prometheus /opt/prometheus`
 
 ## Step 5: Configure Prometheus
 
@@ -31,11 +32,15 @@ Create a configuration file named **prometheus.yml.** This file defines the Prom
 ### **prometheus.yml**
 
 `global:`
+  
   `scrape_interval: 15s`
 
 `scrape_configs:`
+
   `- job_name: 'prometheus'`
+
     `static_configs:`
+
       `- targets: ['localhost:9090']`
 
 ## Step 6: Start Prometheus
