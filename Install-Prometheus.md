@@ -32,7 +32,7 @@ Create a configuration file named **prometheus.yml.** This file defines the Prom
 ### **prometheus.yml**
 
 `global:`
-  
+
   `scrape_interval: 15s`
 
 `scrape_configs:`
