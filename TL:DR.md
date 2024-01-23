@@ -1,0 +1,1 @@
+Use this commands to Install Prometheus
